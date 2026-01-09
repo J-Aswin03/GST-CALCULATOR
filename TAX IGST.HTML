@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>5% Tax Calculator (170 & 190)</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #eef2f7;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 20px;
+      padding: 30px;
+      margin: 0;
+    }
+    .calculator {
+      background: #fff;
+      padding: 20px 30px;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      width: 320px;
+    }
+    h2 { text-align: center; margin-bottom: 16px; color: #333; }
+    label { display: block; margin-bottom: 6px; color: #555; font-size: 14px; }
+    input[type="number"] {
+      width: 100%; padding: 10px; margin-bottom: 12px;
+      border: 1px solid #ccc; border-radius: 5px; font-size: 16px;
+    }
+    button {
+      width: 100%; padding: 10px; background: #007bff; color: #fff;
+      border: none; border-radius: 5px; font-size: 16px; cursor: pointer;
+    }
+    button:hover { background: #0056b3; }
+    .result {
+      margin-top: 16px; padding: 12px; background: #f9f9f9;
+      border: 1px solid #ddd; border-radius: 5px;
+    }
+    .row { margin: 8px 0; }
+    .label { color: #555; }
+    .value { font-weight: bold; color: #007bff; float: right; }
+    .clear { clear: both; }
+  </style>
+</head>
+<body>
+  <!-- Box for ×170 -->
+  <div class="calculator">
+    <h2>×170 Calculator</h2>
+    <label for="input170">Enter value</label>
+    <input type="number" id="input170" step="any" />
+    <button onclick="calculateTax(170, 'input170', 'result170')">Calculate ×170</button>
+
+    <div class="result" id="result170">
+      <div class="row"><span class="label">Multiplied</span><span class="value">—</span><div class="clear"></div></div>
+      <div class="row"><span class="label">5% Tax</span><span class="value">—</span><div class="clear"></div></div>
+      <div class="row"><span class="label">Final Total</span><span class="value">—</span><div class="clear"></div></div>
+      <div class="row"><span class="label">Final Total + 5920</span><span class="value">—</span><div class="clear"></div></div>
+    </div>
+  </div>
+
+  <!-- Box for ×190 -->
+  <div class="calculator">
+    <h2>×190 Calculator</h2>
+    <label for="input190">Enter value</label>
+    <input type="number" id="input190" step="any" />
+    <button onclick="calculateTax(190, 'input190', 'result190')">Calculate ×190</button>
+
+    <div class="result" id="result190">
+      <div class="row"><span class="label">Multiplied</span><span class="value">—</span><div class="clear"></div></div>
+      <div class="row"><span class="label">5% Tax</span><span class="value">—</span><div class="clear"></div></div>
+      <div class="row"><span class="label">Final Total</span><span class="value">—</span><div class="clear"></div></div>
+      <div class="row"><span class="label">Final Total + 5920</span><span class="value">—</span><div class="clear"></div></div>
+    </div>
+  </div>
+
+<script>
+  function calculateTax(base, inputId, resultId) {
+    const raw = document.getElementById(inputId).value;
+    const input = Number(raw);
+
+    if (!raw || isNaN(input)) {
+      alert("Please enter a valid number");
+      return;
+    }
+
+    // Full-precision calculations
+    const multiplied = input * base;
+    const tax = multiplied * 0.05;
+
+    // Floor to remove decimals
+    const multipliedInt = Math.floor(multiplied);
+    const taxInt = Math.floor(tax);
+    const totalInt = multipliedInt + taxInt;
+    const totalPlus5920 = totalInt + 5920;
+
+    const rows = document.querySelectorAll(`#${resultId} .row .value`);
+    rows[0].textContent = multipliedInt;
+    rows[1].textContent = taxInt;
+    rows[2].textContent = totalInt;
+    rows[3].textContent = totalPlus5920;
+  }
+
+  // Helper to clear input + results
+  function clearAll(inputId, resultId) {
+    document.getElementById(inputId).value = "";
+    const rows = document.querySelectorAll(`#${resultId} .row .value`);
+    rows.forEach(el => el.textContent = "—");
+  }
+
+  // Trigger calculation or clear when pressing keys
+  document.getElementById("input170").addEventListener("keypress", function(event) {
+    if (event.key === "Enter") {
+      event.preventDefault();
+      calculateTax(170, "input170", "result170");
+    }
+    if (event.key === "+") {
+      event.preventDefault();
+      clearAll("input170", "result170");
+    }
+  });
+
+  document.getElementById("input190").addEventListener("keypress", function(event) {
+    if (event.key === "Enter") {
+      event.preventDefault();
+      calculateTax(190, "input190", "result190");
+    }
+    if (event.key === "+") {
+      event.preventDefault();
+      clearAll("input190", "result190");
+    }
+  });
+
+  // Reset everything on page load/refresh
+  window.onload = function() {
+    clearAll("input170", "result170");
+    clearAll("input190", "result190");
+    document.getElementById("input170").removeAttribute("placeholder");
+    document.getElementById("input190").removeAttribute("placeholder");
+  };
+</script>
+
+
+</body>
+</html>
